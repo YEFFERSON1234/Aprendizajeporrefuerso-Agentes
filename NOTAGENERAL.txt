@@ -1,0 +1,21 @@
+1. Reward Shaping en MountainCar-v0 ("Dar miguitas de pan")
+¿Qué es MountainCar-v0? Es un juego clásico donde un carrito atrapado en un valle tiene que subir una montaña empinada. Su motor no tiene fuerza para subir directo; tiene que ir hacia atrás y hacia adelante para tomar impulso (como en un columpio).
+
+El problema original: El juego solo te da un premio cuando llegas a la bandera de arriba. Si el carrito no sube, siempre recibe -1 punto por cada segundo que pasa. La IA se frustra porque mueve el carrito al azar, nunca llega arriba y no sabe si lo está haciendo bien o mal.
+
+¿Qué es Reward Shaping (Moldeado de recompensa)? Es inventarte premios intermedios para guiar a la IA. En lugar de darle puntos solo al llegar a la meta, le das un poquito de recompensa cada vez que sube un poco más alto o va más rápido.
+
+En resumen: Es como dejarle miguitas de pan o decirle "caliente, caliente..." para que entienda que tomar impulso es el camino correcto, en vez de esperar a que adivine la solución por pura suerte.
+
+2. Double DQN en LunarLander-v3 ("Evitar que la IA sea demasiado optimista")
+¿Qué es LunarLander-v3? Es el juego de aterrizar una nave espacial en la Luna entre dos banderas sin estrellarse y gastando poco combustible.
+
+El problema original (DQN normal): Para decidir qué botón apretar, la IA calcula cuántos puntos cree que ganará con cada acción. El problema del algoritmo clásico (DQN) es que es demasiado optimista: si por casualidad una acción le dio suerte una vez, sobreestima su valor y cree que siempre es una gran idea, tomando malas decisiones (como acelerar de más y estrellarse).
+
+¿Qué es Double DQN? Es una mejora donde la IA usa dos cerebros (redes neuronales) en lugar de uno para tomar decisiones:
+
+Cerebro 1: Elige cuál parece ser la mejor acción (ej. "encender el motor derecho").
+
+Cerebro 2: Evalúa de forma fría y realista cuántos puntos vale realmente esa acción.
+
+En resumen: Es ponerle un "segundo juez" a la IA para que no se emocione de más con jugadas arriesgadas y aterrice la nave con más calma y precisión.
